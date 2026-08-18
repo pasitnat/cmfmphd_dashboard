@@ -4,8 +4,8 @@ A static dashboard visualizing graduate student milestone progress (QE, proposal
 
 It's split into two pages:
 
-- **`index.html`** — upload page. Choose or drag & drop a Milestone Database CSV export; it's parsed in the browser and stored in `sessionStorage`.
-- **`dashboard.html`** — dashboard page. Reads the parsed data and renders stat cards, charts, and a sortable/filterable table. Redirects back to the upload page if no data is present (e.g. visited directly, or after clicking "Upload a different CSV").
+- **`index.html`** — upload page. Choose or drag & drop a Milestone Database CSV or Excel (`.xlsx` / `.xls`) export; it's parsed in the browser and stored in `sessionStorage`.
+- **`dashboard.html`** — dashboard page. Reads the parsed data and renders stat cards, charts, and a sortable/filterable table. Redirects back to the upload page if no data is present (e.g. visited directly, or after clicking "Upload a different file").
 
 ## Run locally
 
@@ -23,4 +23,4 @@ npx serve .
 
 ## Data
 
-Data is loaded entirely client-side from the CSV file you upload — nothing is sent to a server. Expected columns: `IDs, Students, Year, Student status, Advisors, QE status, Proposal defense status, Thesis defense status, Thesis submission, English requirement, EC approval, Publications, Risk status`.
+Data is loaded entirely client-side from the CSV or Excel file you upload — nothing is sent to a server. For Excel workbooks, the first worksheet is used. Expected columns: `IDs, Students, Year, Student status, Advisors, QE status, Proposal defense status, Thesis defense status, Thesis submission, English requirement, EC approval, Publications, Risk status`.
