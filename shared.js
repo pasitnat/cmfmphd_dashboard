@@ -83,15 +83,17 @@ const HEADER_ALIASES = {
   'risk status': 'risk',
 };
 
-function csvToStudents(text) {
-  const rows = parseCSV(text).filter(r => r.some(cell => cell.trim() !== ''));
+function rowsToStudents(inputRows) {
+  const rows = inputRows
+    .map(row => row.map(cell => String(cell ?? '').trim()))
+    .filter(row => row.some(cell => cell !== ''));
   if (!rows.length) throw new Error('The file appears to be empty.');
 
-  const header = rows[0].map(h => h.trim().toLowerCase());
+  const header = rows[0].map(h => h.replace(/^\uFEFF/, '').toLowerCase());
   const keyForCol = header.map(h => HEADER_ALIASES[h] || null);
 
   if (!keyForCol.includes('id') || !keyForCol.includes('name')) {
-    throw new Error('Could not find expected columns (e.g. "IDs", "Students"). Please check the CSV format.');
+    throw new Error('Could not find expected columns (e.g. "IDs", "Students"). Please check the file format.');
   }
 
   const students = [];
@@ -122,4 +124,8 @@ function csvToStudents(text) {
 
   if (!students.length) throw new Error('No student rows were found in the file.');
   return students;
+}
+
+function csvToStudents(text) {
+  return rowsToStudents(parseCSV(text));
 }

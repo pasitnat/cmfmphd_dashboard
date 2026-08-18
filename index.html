@@ -28,10 +28,10 @@
   <div class="upload-screen">
     <div class="upload-card">
       <h1>Milestone Dashboard</h1>
-      <div class="subtitle">Upload a Milestone Database CSV to get started</div>
-      <label for="csvInput" class="dropzone" id="dropzone">
-        <span id="dropzoneText">Click to choose a CSV file, or drag and drop it here</span>
-        <input type="file" id="csvInput" accept=".csv,text/csv" hidden />
+      <div class="subtitle">Upload a Milestone Database CSV or Excel file to get started</div>
+      <label for="fileInput" class="dropzone" id="dropzone">
+        <span id="dropzoneText">Click to choose a CSV or Excel file, or drag and drop it here</span>
+        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden />
       </label>
       <div id="uploadError" class="upload-error"></div>
       <div class="upload-hint">Expected columns: IDs, Students, Year, Student status, Advisors, QE status, Proposal defense status, Thesis defense status, Thesis submission, English requirement, EC approval, Publications, Risk status</div>
@@ -40,6 +40,7 @@
 
 <script src="shared.js"></script>
 <script src="theme.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script src="upload.js"></script>
 </body>
 </html>
